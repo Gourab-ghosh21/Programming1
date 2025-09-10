@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="auth-section" id="auth-section">
+            <h2>Welcome!</h2>
+            <div class="auth-forms">
+                <div class="form-container" id="signup-form">
+                    <h3>Sign Up</h3>
+                    <form>
+                        <div class="input-group">
+                            <label for="reg-username">Username</label>
+                            <input type="text" id="reg-username" name="reg-username" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" name="reg-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" name="reg-password" required>
+                        </div>
+                        <button type="submit" class="auth-button">Register</button>
+                    </form>
+                    <p class="toggle-text">Already have an account? <a href="#" onclick="showSignIn()">Sign In</a></p>
+                </div>
+                
+                <div class="form-container hidden" id="signin-form">
+                    <h3>Sign In</h3>
+                    <form>
+                        <div class="input-group">
+                            <label for="login-username">Username or Email</label>
+                            <input type="text" id="login-username" name="login-username" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="login-password" required>
+                        </div>
+                        <button type="submit" class="auth-button">Log In</button>
+                    </form>
+                    <p class="toggle-text">Don't have an account? <a href="#" onclick="showSignUp()">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-section hidden" id="2fa-section">
+            <h2>Two-Factor Authentication</h2>
+            <p>Please enter the code sent to your registered device or email.</p>
+            <form>
+                <div class="input-group">
+                    <label for="2fa-code">Verification Code</label>
+                    <input type="text" id="2fa-code" name="2fa-code" required>
+                </div>
+                <button type="submit" class="auth-button">Verify</button>
+            </form>
+        </div>
+
+        <div class="profile-page hidden" id="profile-page">
+            <header>
+                <div class="profile-header">
+                    <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-pic">
+                    <div class="profile-info">
+                        <h1>User Name</h1>
+                        <p class="username">@username</p>
+                        <p class="bio">This is a short bio about the user. Passionate about web development, design, and technology.</p>
+                    </div>
+                </div>
+            </header>
+
+            <main class="profile-main">
+                <section class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">125</span>
+                        <span class="stat-label">Posts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5.2K</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">850</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </section>
+
+                <section class="profile-posts">
+                    <h3>Recent Posts</h3>
+                    <div class="post-grid">
+                        <div class="post">
+                            <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                        </div>
+                        <div class="post">
+                            <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                        </div>
+                        <div class="post">
+                            <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                        </div>
+                        <div class="post">
+                            <img src="https://via.placeholder.com/300x200" alt="Post Image">
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function showSignIn() {
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('signin-form').classList.remove('hidden');
+        }
+
+        function showSignUp() {
+            document.getElementById('signin-form').classList.add('hidden');
+            document.getElementById('signup-form').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
